@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Trio Live Monitoring Demo</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Trio Live Monitoring Demo</h1>
+        <p>Count police car occurrences in the livestream</p>
+      </header>
+
+      <section class="panel">
+        <div class="field">
+          <label>Livestream URL (YouTube Live)</label>
+          <input
+            id="streamUrl"
+            placeholder="https://www.youtube.com/watch?v=..."
+          />
+        </div>
+        <div class="field">
+          <label>Condition</label>
+          <div class="row">
+            <button id="presetPolice">Police car visible?</button>
+            <input
+              id="conditionInput"
+              placeholder="Custom yes/no question, e.g., Are people gathering?"
+            />
+          </div>
+        </div>
+        <div class="row">
+          <button id="startBtn">Start</button>
+          <button id="stopBtn" disabled>Stop</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Live Preview</h2>
+        <div class="video">
+          <iframe
+            id="player"
+            src=""
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Results</h2>
+        <div class="stats">
+          <div class="stat">
+            <span id="count">0</span><label>Police Car Count</label>
+          </div>
+          <div class="stat">
+            <span id="status">Idle</span><label>Status</label>
+          </div>
+          <div class="stat">
+            <span id="elapsed">0s</span><label>Elapsed</label>
+          </div>
+        </div>
+        <div id="lastEvent" class="event"></div>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
